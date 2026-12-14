@@ -1,0 +1,33 @@
+title: Web attack pattern on public-facing application
+id: f6j8h7i9-0006-4c1a-9e1b-5a1d2c3b4e06
+status: experimental
+description: Web request path contains a known exploit pattern
+author: Arul Selvam
+date: 2026-11-20
+
+logsource:
+  product: webserver
+
+detection:
+  selection:
+    path|contains:
+      - "../"
+      - "/etc/passwd"
+      - "' or '1'='1"
+      - "union select"
+      - "<script"
+      - "/.env"
+      - "/.git/"
+      - "/wp-admin"
+      - "/wp-login"
+      - "/backup/"
+  condition: selection
+
+falsepositives:
+  - Security scanners or authorized penetration testing
+
+level: high
+
+tags:
+  - attack.initial_access
+  - attack.t1190

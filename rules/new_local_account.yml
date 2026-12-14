@@ -1,0 +1,23 @@
+title: New local account created
+id: d4h6f5g7-0004-4c1a-9e1b-5a1d2c3b4e04
+status: experimental
+description: A new local account is created on a Linux host
+author: Arul Selvam
+date: 2026-11-20
+
+logsource:
+  product: linux
+
+detection:
+  selection:
+    event: new_user
+  condition: selection
+
+falsepositives:
+  - Approved administrator account creation
+
+level: high
+
+tags:
+  - attack.persistence
+  - attack.t1136.001

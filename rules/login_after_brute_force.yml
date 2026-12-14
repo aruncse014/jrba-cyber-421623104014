@@ -1,0 +1,25 @@
+title: Login after brute force
+id: c3g5e4f6-0003-4c1a-9e1b-5a1d2c3b4e03
+status: experimental
+description: Successful external login after repeated failed SSH attempts
+author: Arul Selvam
+date: 2026-11-20
+
+logsource:
+  product: linux
+  service: sshd
+
+detection:
+  selection:
+    process: sshd
+    event: accepted
+  condition: selection
+
+falsepositives:
+  - Legitimate users recovering access after failed logins
+
+level: critical
+
+tags:
+  - attack.credential_access
+  - attack.t1078
