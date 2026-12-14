@@ -69,10 +69,8 @@ def sha256_hex(data):
 
 
 def roundup(x):
-    """CVSS v3.1 Roundup: the smallest number with 1 decimal that is >= x.
-    4.02 -> 4.1, 4.0 -> 4.0, 7.51 -> 7.6. Uses whole-number maths, so a floating-point
-    result such as 4.000000001 gives 4.0."""
-    return round(x, 1)
+    """CVSS v3.1 Roundup: smallest 1-decimal number >= x."""
+    return math.ceil(x * 10) / 10
 
 
 def cvss_severity(score):
